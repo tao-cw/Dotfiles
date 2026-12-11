@@ -39,7 +39,10 @@ if status is-interactive
   abbr --add grep 'grep --color=auto'
   abbr --add mv 'mv -v'
   abbr --add cp 'cp -v'
-  abbr --add rm 'rm -v'
+  abbr --add rm 'trash-put'
+  abbr --add tl 'trash-list'
+  abbr --add tr 'trash-restore'
+  abbr --add te 'trash-empty'
   abbr --add rb reboot
   abbr --add sn 'shutdown -h now'
   abbr --add se 'sudo -e'
