@@ -37,7 +37,6 @@ layout {
 
 spawn-sh-at-startup "swayidle -w timeout 300 'niri msg action power-off-monitors' timeout 600 'swaylock -f' timeout 1800 'systemctl suspend' before-sleep 'swaylock -f'"
 spawn-sh-at-startup "kitty"
-spawn-at-startup "mako"
 
 environment {
   // Qt apps (e.g. fcitx5-config-qt) follow the system dark preference
