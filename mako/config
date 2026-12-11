@@ -23,7 +23,8 @@ icon-path=/usr/share/icons/Adwaita:/usr/share/icons/AdwaitaLegacy:/usr/share/ico
 
 background-color=#282828
 text-color=#ebdbb2
-border-color=#504945
+# matches niri focus-ring active-color (border of focused kitty window)
+border-color=#fabd2f
 progress-color=over #fabd2f
 
 [urgency=low]
@@ -35,7 +36,7 @@ default-timeout=3000
 [urgency=normal]
 background-color=#282828
 text-color=#ebdbb2
-border-color=#83a598
+border-color=#fabd2f
 default-timeout=5000
 
 [urgency=critical]
