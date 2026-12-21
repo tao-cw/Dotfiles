@@ -9,6 +9,9 @@ map("n", "<leader>ui", vim.show_pos, { desc = "Inspect Pos" })
 map({ "i", "x", "n", "s" }, "<c-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 map({ "i", "n", "s" }, "<esc>", function()
   vim.cmd("noh")
+  local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+
   return "<esc>"
 end, { expr = true, desc = "Escape and Clear hlsearch" })
 
