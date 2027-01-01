@@ -32,3 +32,9 @@ vim.api.nvim_create_autocmd("UIEnter", {
     vim.opt.clipboard = vim.env.SSH_CONNECTION and "" or "unnamedplus"
   end,
 })
+
+vim.api.nvim_create_autocmd('TextYankPost', { -- Flash the yank
+  callback = function()
+    vim.hl.hl_op()
+  end,
+})
