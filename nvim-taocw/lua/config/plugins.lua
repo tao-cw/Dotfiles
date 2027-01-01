@@ -1,18 +1,50 @@
 -- Plugin management via vim.pack (built-in since Nvim 0.12). See :h vim.pack
 --
--- Update plugins:  :lua vim.pack.update()   (review the confirm buffer, then :write)
--- Explore plugins: :lua vim.pack.update(nil, { offline = true })
--- Lockfile: nvim-pack-lock.json next to init.lua; keep it in git.
 
 vim.pack.add({
   "https://github.com/ellisonleao/gruvbox.nvim",
   "https://github.com/mason-org/mason.nvim",
+  'https://github.com/nvim-treesitter/nvim-treesitter',
+  'https://github.com/lewis6991/gitsigns.nvim',
 })
 
+-- gruvbox colorscheme
 require("gruvbox").setup({
   transparent_mode = true,
 })
+vim.cmd.colorscheme("gruvbox")
 
+-- mason package manager
 require("mason").setup()
 
-vim.cmd.colorscheme("gruvbox")
+-- nvim treesitter
+require("nvim-treesitter").install({ "fish", "python", "bash", "beancount" })
+vim.api.nvim_create_autocmd('FileType', {
+  callback = function() vim.treesitter.start() end,
+})
+
+-- gitsigns
+local gitsigns = require('gitsigns')
+gitsigns.setup({
+  on_attach = function(bufnr)
+    -- Navigation
+    vim.keymap.set('n', ']c', function()
+      if vim.wo.diff then
+        vim.cmd.normal({ vim.v.count1 .. ']c', bang = true })
+      else
+        gitsigns.nav_hunk('next')
+      end
+    end)
+
+    vim.keymap.set('n', '[c', function()
+      if vim.wo.diff then
+        vim.cmd.normal({ vim.v.count1 .. '[c', bang = true })
+      else
+        gitsigns.nav_hunk('prev')
+      end
+    end)
+
+    vim.keymap.set('n', '<leader>gh', gitsigns.preview_hunk, { buf = bufnr, desc = 'Preview hunk of the current line' })
+    vim.keymap.set('n', '<leader>gb', gitsigns.blame_line, { buf = bufnr, desc = 'Git blame current line' })
+  end,
+})
