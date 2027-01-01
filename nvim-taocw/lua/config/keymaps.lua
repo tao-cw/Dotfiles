@@ -51,3 +51,12 @@ map("n", "gcO", "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Commen
 map("n", "<leader>e", "<cmd>e .<cr>")
 
 map('t', '<Esc>', '<C-\\><C-n>')
+
+vim.keymap.set(
+  'i',
+  '<CR>',
+  function()
+    return vim.fn.pumvisible() == 1 and '<C-e><CR>' or '<CR>'
+  end,
+  { expr = true, desc = "Don't accept autocompletes when trying to enter a new line" }
+)
