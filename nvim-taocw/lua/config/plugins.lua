@@ -20,6 +20,7 @@ require("mason").setup()
 -- nvim treesitter
 require("nvim-treesitter").install({ "fish", "python", "bash", "beancount" })
 vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'fish', 'python', 'bash', 'beancount' },
   callback = function() vim.treesitter.start() end,
 })
 
