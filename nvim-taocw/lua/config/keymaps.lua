@@ -1,3 +1,7 @@
+---@brief
+---
+--- Personal keymap
+
 local map = vim.keymap.set
 
 map({ "i" }, "<c-space>", "<c-x><c-o>", { desc = "Trige completion" })

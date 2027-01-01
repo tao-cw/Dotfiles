@@ -1,5 +1,6 @@
--- Plugin management via vim.pack (built-in since Nvim 0.12). See :h vim.pack
---
+---@brief
+---
+--- Plugin management via vim.pack (built-in since Nvim 0.12). See :h vim.pack
 
 vim.pack.add({
   "https://github.com/ellisonleao/gruvbox.nvim",

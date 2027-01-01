@@ -1,3 +1,7 @@
+---@brief
+---
+--- variables and options
+
 -- set leader key
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
