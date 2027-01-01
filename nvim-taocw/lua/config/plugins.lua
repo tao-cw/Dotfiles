@@ -7,6 +7,7 @@ vim.pack.add({
   "https://github.com/mason-org/mason.nvim",
   'https://github.com/nvim-treesitter/nvim-treesitter',
   'https://github.com/lewis6991/gitsigns.nvim',
+  'https://github.com/stevearc/oil.nvim',
 })
 
 -- gruvbox colorscheme
@@ -49,4 +50,14 @@ gitsigns.setup({
     vim.keymap.set('n', '<leader>gh', gitsigns.preview_hunk, { buf = bufnr, desc = 'Preview hunk of the current line' })
     vim.keymap.set('n', '<leader>gb', gitsigns.blame_line, { buf = bufnr, desc = 'Git blame current line' })
   end,
+})
+
+-- file explorer
+require("oil").setup({
+  delete_to_trash = true,
+  skip_confirm_for_simple_edits = true,
+  cleanup_delay_ms = 10,
+  keymaps = {
+    ['<C-s>'] = false,
+  }
 })
