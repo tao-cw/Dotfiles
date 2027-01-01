@@ -59,6 +59,16 @@ window-rule {
   default-floating-position x=12 y=12 relative-to="bottom-right"
 }
 
+// Play mpv as a floating picture-in-picture overlay on top of the tiling window
+window-rule {
+  match app-id=r#"^mpv$"#
+  open-floating true
+  open-focused true
+  default-column-width { fixed 640; }
+  default-window-height { fixed 360; }
+  default-floating-position x=12 y=12 relative-to="bottom-right"
+}
+
 window-rule {
   geometry-corner-radius 12
   clip-to-geometry true
