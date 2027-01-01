@@ -4,6 +4,35 @@ gui:
   nerdFontsVersion: '3'
   showBottomLine: false
   screenMode: 'half'
+  theme:
+    activeBorderColor:
+      - '#fabd2f' # bright yellow (matches niri focus-ring)
+      - bold
+    inactiveBorderColor:
+      - '#665c54' # bg3
+    searchingActiveBorderColor:
+      - '#fe8019' # bright orange (matches fuzzel match / nvim IncSearch)
+      - bold
+    optionsTextColor:
+      - '#83a598' # bright blue
+    selectedLineBgColor:
+      - '#504945' # bg2 (matches fuzzel selection)
+    inactiveViewSelectedLineBgColor:
+      - '#3c3836' # bg1
+    cherryPickedCommitFgColor:
+      - '#282828' # bg0
+    cherryPickedCommitBgColor:
+      - '#8ec07c' # bright aqua
+    markedBaseCommitFgColor:
+      - '#282828' # bg0
+    markedBaseCommitBgColor:
+      - '#fabd2f' # bright yellow
+    unstagedChangesColor:
+      - '#fb4934' # bright red
+    defaultFgColor:
+      - '#ebdbb2' # fg1
+    authorColors:
+      '*': '#d3869b' # bright purple
 
 notARepository: skip
 promptToReturnFromSubprocess: false
