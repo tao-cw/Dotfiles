@@ -4,3 +4,5 @@
 - GPU: AMD Radeon 780M
 - RAM: 16GB LPDDR5
 - Disk: 512GB PCIe 4.0 SSD
+
+## [Xiaomi路由器BE6500 Pro](https://www.mi.com/xiaomi-routers/6500pro/specs)
