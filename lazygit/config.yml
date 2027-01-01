@@ -7,3 +7,8 @@ gui:
 
 notARepository: skip
 promptToReturnFromSubprocess: false
+
+keybinding:
+  universal:
+    edit: [e, o] # o in lazygit means "open in default app" (xdg-open), which launches nvim in the same tty and blocks
+    openFile: O
